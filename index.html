@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora DTF - Costes y Ventas</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar card">
+        <header class="brand">
+          <h1>DTF Calculator</h1>
+          <p>Gestión de Costes</p>
+        </header>
+
+        <section class="panel">
+          <h2>Gestión de Costes de Film</h2>
+          <div class="grid-2">
+            <label>Precio Total (€)
+              <input type="number" id="filmPrice" value="85" min="0" step="0.01" />
+            </label>
+            <label>Ancho (cm)
+              <input type="number" id="filmWidth" value="30" min="1" step="0.1" />
+            </label>
+            <label>Metros (m)
+              <input type="number" id="filmMeters" value="100" min="1" step="1" />
+            </label>
+            <label>Alto (cm)
+              <input type="number" id="printHeight" value="40" min="1" step="0.1" />
+            </label>
+          </div>
+          <div class="stats">
+            <div><span>Área de Impresión</span><strong id="printArea">0 cm²</strong></div>
+            <div><span>Coste Film / Prenda</span><strong id="filmCostPerGarment">€ 0.00</strong></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Configuración de Tinta</h2>
+          <div class="grid-2">
+            <label>Precio Tinta (1L) (€)
+              <input type="number" id="inkPrice" value="40" min="0" step="0.01" />
+            </label>
+            <label>Polvo Poliamida (1kg) (€)
+              <input type="number" id="powderPrice" value="22.5" min="0" step="0.01" />
+            </label>
+          </div>
+          <label>Intensidad
+            <select id="inkIntensity">
+              <option value="0.85">Baja</option>
+              <option value="1" selected>Media</option>
+              <option value="1.2">Alta</option>
+            </select>
+          </label>
+          <div class="stats dark">
+            <div><span>Valor por ml</span><strong id="inkValuePerMl">€ 0.000</strong></div>
+            <div><span>Coste Tinta por Artículo</span><strong id="inkCostPerGarment">€ 0.000</strong></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Operativos</h2>
+          <div class="grid-2">
+            <label>Luz / Hora (€)
+              <input type="number" id="powerPerHour" value="0.35" min="0" step="0.01" />
+            </label>
+            <label>Mant. / Hora (€)
+              <input type="number" id="maintPerHour" value="0.5" min="0" step="0.01" />
+            </label>
+          </div>
+          <label>Gastos Fijos (Setup Diseño) (€)
+            <input type="number" id="fixedSetup" value="5" min="0" step="0.01" />
+          </label>
+        </section>
+      </aside>
+
+      <main class="content">
+        <header class="topbar card">
+          <div>
+            <h2>Calculadora de Pedidos</h2>
+            <p>Estima costes, beneficios y márgenes en tiempo real.</p>
+          </div>
+          <div class="top-actions">
+            <button id="toggleHistory" class="btn ghost">Historial</button>
+            <button id="saveQuote" class="btn primary">Guardar Presupuesto</button>
+          </div>
+        </header>
+
+        <section class="card order-config">
+          <label>Modelo de Camiseta
+            <select id="shirtModel">
+              <option value="2.1">Básica 150g - €2.10</option>
+              <option value="3.5" selected>Premium 190g - €3.50</option>
+              <option value="4.2">Oversize 220g - €4.20</option>
+            </select>
+          </label>
+          <label>Cantidad
+            <input type="number" id="quantity" value="50" min="1" step="1" />
+          </label>
+          <div>
+            <label for="marginFactor">Factor de Margen <strong id="marginValue">x2.5</strong></label>
+            <input type="range" id="marginFactor" min="1.2" max="4" value="2.5" step="0.1" />
+          </div>
+        </section>
+
+        <section class="kpi-grid">
+          <article class="card kpi">
+            <h3>Venta Total Estimada</h3>
+            <strong id="totalSale">€ 0.00</strong>
+            <p>Precio Unitario: <span id="unitPrice">€ 0.00</span></p>
+          </article>
+          <article class="card kpi highlight">
+            <h3>Beneficio Neto</h3>
+            <strong id="netProfit">€ 0.00</strong>
+            <p id="performanceTag">-</p>
+          </article>
+          <article class="card kpi">
+            <h3>Margen sobre Venta</h3>
+            <strong id="marginPercent">0%</strong>
+            <div class="progress"><span id="marginBar"></span></div>
+          </article>
+        </section>
+
+        <section class="card">
+          <div class="section-title">
+            <h3>Comparativa de Precios</h3>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Ratio</th>
+                <th>Precio Unitario</th>
+                <th>Total Venta</th>
+                <th>Coste Total</th>
+                <th>Beneficio Neto</th>
+              </tr>
+            </thead>
+            <tbody id="comparisonRows"></tbody>
+          </table>
+        </section>
+
+        <section class="two-col">
+          <article class="card">
+            <h3>Desglose de Costes</h3>
+            <ul class="cost-list">
+              <li><span>Base Textil</span><strong id="costTextile">€ 0.00</strong></li>
+              <li><span>Tinta + Film + Polvo</span><strong id="costPrint">€ 0.00</strong></li>
+              <li><span>Energía y Mantenimiento</span><strong id="costOps">€ 0.00</strong></li>
+              <li><span>Setup Diseño (Fijo)</span><strong id="costSetup">€ 0.00</strong></li>
+              <li class="total"><span>Coste Total</span><strong id="costTotal">€ 0.00</strong></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Historial de Presupuestos</h3>
+            <ul id="historyList" class="history-list"></ul>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <template id="historyItemTemplate">
+      <li>
+        <button class="history-item" type="button"></button>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
